@@ -15,7 +15,23 @@ datasource db {
 }
 
 model User{
-  id String @id @default(nanoid())
-  todo String
+  id        String @id @default(nanoid())
+  todo      String
   createdAt DateTime @default(now())
 }
+
+model Class{
+  id          String @id @default(nanoid())
+  teacherName String
+  name        String
+  createdAt   DateTime @default(now())
+  students ClassStudents[]
+  }
+
+model ClassStudents{
+   id          String @id @default(nanoid())
+   studentName String
+   studentCode String
+   class      Class? @relation(fields: [classId],references: [id] )
+   classId    String
+   }
